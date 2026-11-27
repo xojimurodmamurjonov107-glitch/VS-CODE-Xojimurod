@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code Studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23007acc'/%3E%3Cpath d='M24 20L12 32l12 12M40 20l12 12-12 12' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="title">Code Studio</div>
+<div id="app">
+  <nav id="act" aria-label="Faoliyat paneli">
+    <button type="button" data-v="files" class="on" title="Explorer (Ctrl+Shift+E)" aria-label="Explorer"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg></button>
+    <button type="button" data-v="search" title="Qidiruv (Ctrl+Shift+F)" aria-label="Qidiruv"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg></button>
+    <button type="button" id="run" title="Preview (ishga tushirish)" aria-label="Preview"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 4l13 8-13 8z"/></svg></button>
+    <span class="sp"></span>
+    <button type="button" id="thm" title="Mavzuni almashtirish" aria-label="Mavzu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+    <button type="button" id="cmd" title="Buyruqlar (Ctrl+Shift+P)" aria-label="Buyruqlar"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7l5 5-5 5M12 18h8"/></svg></button>
+  </nav>
+
+  <aside id="side">
+    <div id="vfiles">
+      <div class="sh"><span>EXPLORER</span><span><button type="button" id="nf" title="Yangi fayl">+</button><button type="button" id="dl" title="Faylni yuklab olish">&#8681;</button></span></div>
+      <ul id="files"></ul>
+    </div>
+    <div id="vsearch" class="hide">
+      <div class="sh"><span>QIDIRUV</span></div>
+      <input id="sq" type="search" placeholder="Fayllar ichidan qidirish" aria-label="Qidiruv">
+      <ul id="res"></ul>
+    </div>
+  </aside>
+
+  <section id="ed">
+    <div id="tabs" role="tablist"></div>
+    <div id="work">
+      <div id="editor">
+        <div id="gut" aria-hidden="true"></div>
+        <div id="cw">
+          <div id="cl"></div>
+          <pre id="hl" aria-hidden="true"></pre>
+          <textarea id="ta" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Kod muharriri"></textarea>
+        </div>
+      </div>
+      <div id="welcome" class="hide">
+        <h2>Code Studio</h2>
+        <p>Fayl oching yoki yangisini yarating.</p>
+        <p><kbd>Ctrl+P</kbd> faylga o‘tish · <kbd>Ctrl+Shift+P</kbd> buyruqlar · <kbd>Ctrl+S</kbd> saqlash</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="preview" class="hide" aria-label="Preview">
+    <div id="pvh"><span>PREVIEW</span><span><button type="button" id="pvr" title="Yangilash">&#8635;</button><button type="button" id="pvx" title="Yopish">&times;</button></span></div>
+    <iframe id="frame" title="Preview" sandbox="allow-scripts allow-modals"></iframe>
+  </section>
+</div>
+
+<footer id="status">
+  <span>Code Studio</span>
+  <span class="r" id="pos">Ln 1, Col 1</span>
+  <span>Spaces: 2</span>
+  <span>UTF-8</span>
+  <span id="lang">Text</span>
+</footer>
+
+<div id="pal" class="hide">
+  <div id="pbox"><input id="pi" autocomplete="off" aria-label="Buyruq paneli"><ul id="pl"></ul></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
